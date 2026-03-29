@@ -1,0 +1,115 @@
+/* 1. CÀI ĐẶT CƠ BẢN & FONT */
+:root {
+    --primary-blue: #2563eb;
+    --primary-orange: #ea580c;
+    --bg-slate: #f8fafc;
+}
+
+/* Tùy chỉnh thanh cuộn cho hiện đại */
+.custom-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+}
+
+/* 2. NAVIGATION (Thanh menu bên trái) */
+.nav-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #64748b;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.nav-link:hover {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    transform: translateX(4px);
+}
+
+.nav-link.active {
+    background-color: #eff6ff;
+    color: var(--primary-blue);
+    border-color: #dbeafe;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* 3. HIỆU ỨNG CHUYỂN TAB (Content Sections) */
+.content-section {
+    display: none;
+    opacity: 0;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 4. FORM NHẬP LIỆU (Input Fields) */
+.input-field {
+    width: 100%;
+    padding: 1rem;
+    background-color: #f8fafc;
+    border: 2px solid #f1f5f9;
+    border-radius: 1rem;
+    outline: none;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.input-field:focus {
+    border-color: var(--primary-blue);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* 5. HIỆU ỨNG ICON XOAY (Nguyên tử ở Header) */
+.animate-spin-slow {
+    animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 6. CHI TIẾT BÀI TẬP (Details/Summary) */
+details summary {
+    list-style: none;
+}
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] summary {
+    color: var(--primary-blue);
+}
+
+/* 7. ĐÁP ỨNG DI ĐỘNG CƠ BẢN */
+@media (max-width: 768px) {
+    aside {
+        display: none; /* Ẩn sidebar trên mobile để ưu tiên nội dung */
+    }
+}
